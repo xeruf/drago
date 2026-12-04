@@ -18,15 +18,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stack.spacing = 2
         stack.edgeInsets = NSEdgeInsets(top: 6, left: 6, bottom: 6, right: 6)
 
-        if !urls.isEmpty {
-            if options.all || options.allCompact {
-                stack.addArrangedSubview(DragItemView(urls: urls, options: options, onDone: finishedDrag))
+        for row in rows(count: urls.count, allCompact: options.allCompact) {
+            let items: [URL]
+            switch row {
+            case .all: items = urls
+            case .single(let i): items = [urls[i]]
             }
-            if !options.allCompact {
-                for url in urls {
-                    stack.addArrangedSubview(DragItemView(urls: [url], options: options, onDone: finishedDrag))
-                }
-            }
+            stack.addArrangedSubview(DragItemView(urls: items, options: options, onDone: finishedDrag))
         }
         if options.target {
             stack.addArrangedSubview(DropTargetView(options: options, onDone: finishedDrop))

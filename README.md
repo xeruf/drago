@@ -29,7 +29,7 @@ make install PREFIX=~/.local # or anywhere else
 
 ```sh
 drago report.pdf photo.jpg   # one draggable row per file
-drago -x -a *.pdf            # extra "All N items" row, exit after the first drag
+drago -x *.pdf               # "All N items" row plus one per file, exit after the first drag
 drago -A -x .                # only the all-at-once row
 drago -t                     # drop target: prints dropped paths/URLs, then exits
 drago -t -k | while read -r f; do cp "$f" ~/inbox; done  # keep accepting drops
@@ -39,8 +39,8 @@ fd -e png | drago -I -x      # read paths from stdin
 | Flag | |
 | --- | --- |
 | `-x`, `--and-exit` | exit after the first successful drag or drop |
-| `-a`, `--all` | add an item that drags all files at once |
 | `-A`, `--all-compact` | show only the all-at-once item |
+| `-a`, `--all` | accepted for dragon compatibility — with more than one file the all-at-once item is always there |
 | `-t`, `--target` | act as a drop target and print dropped paths/URLs |
 | `-k`, `--keep` | with `--target`: keep accepting drops |
 | `-p`, `--print-path` | print the path of each dragged file |

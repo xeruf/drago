@@ -3,7 +3,6 @@ import Foundation
 /// Command-line options, modelled on dragon's flags so scripts work across platforms.
 public struct Options: Equatable {
     public var andExit = false
-    public var all = false
     public var allCompact = false
     public var target = false
     public var keep = false
@@ -36,8 +35,9 @@ public let usage = """
 
     Options:
       -x, --and-exit      exit after the first successful drag or drop
-      -a, --all           add an item that drags all files at once
       -A, --all-compact   show only the all-at-once item
+      -a, --all           accepted for dragon compatibility; the all-at-once item
+                          is always shown for more than one file
       -t, --target        act as a drop target and print dropped paths/URLs
       -k, --keep          with --target: keep accepting drops (default exits after one)
       -p, --print-path    print the path of each dragged file to stdout
@@ -71,7 +71,7 @@ public func parse(_ args: [String]) throws -> Command {
         for flag in flags {
             switch flag {
             case "x", "and-exit": o.andExit = true
-            case "a", "all": o.all = true
+            case "a", "all": break  // why: dragon compatibility; drago always offers "all"
             case "A", "all-compact": o.allCompact = true
             case "t", "target": o.target = true
             case "k", "keep": o.keep = true
@@ -88,6 +88,20 @@ public func parse(_ args: [String]) throws -> Command {
     }
     if o.paths.isEmpty && !o.readStdin { o.target = true }
     return .run(o)
+}
+
+/// A row in the drag window.
+public enum Row: Equatable {
+    case all
+    case single(Int)
+}
+
+/// One row per item, preceded by an all-at-once row when there is more than one;
+/// `allCompact` keeps only the all-at-once row.
+public func rows(count: Int, allCompact: Bool) -> [Row] {
+    if count == 0 { return [] }
+    if count == 1 { return [.single(0)] }
+    return allCompact ? [.all] : [.all] + (0..<count).map(Row.single)
 }
 
 /// Resolves a user-supplied path against `cwd`, keeping URLs (scheme://) as they are.

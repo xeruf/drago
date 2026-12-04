@@ -10,7 +10,6 @@ final class OptionsTests: XCTestCase {
     func testDragonStyleFlags() throws {
         let o = try opts(["-x", "-a", "file.pdf"])
         XCTAssertTrue(o.andExit)
-        XCTAssertTrue(o.all)
         XCTAssertFalse(o.target)
         XCTAssertEqual(o.paths, ["file.pdf"])
     }
@@ -21,6 +20,14 @@ final class OptionsTests: XCTestCase {
         XCTAssertTrue(o.allCompact)
         XCTAssertTrue(o.onTop)
         XCTAssertEqual(o.paths, ["a", "b"])
+    }
+
+    func testRows() {
+        XCTAssertEqual(rows(count: 0, allCompact: false), [])
+        XCTAssertEqual(rows(count: 1, allCompact: false), [.single(0)])
+        XCTAssertEqual(rows(count: 1, allCompact: true), [.single(0)])
+        XCTAssertEqual(rows(count: 2, allCompact: false), [.all, .single(0), .single(1)])
+        XCTAssertEqual(rows(count: 2, allCompact: true), [.all])
     }
 
     func testOnTopByDefault() throws {
