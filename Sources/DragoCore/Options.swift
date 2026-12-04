@@ -25,7 +25,7 @@ public struct UsageError: Error, Equatable, CustomStringConvertible {
     public let description: String
 }
 
-public let version = "0.1.0"
+public let version = "0.1.1"
 
 public let usage = """
     Usage: drago [OPTIONS] [FILE...]

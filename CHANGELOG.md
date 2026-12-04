@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-04
 
 - With several files you can always drag each one on its own or all of them at once — no flag needed.
 - A single file now shows up once instead of twice.
